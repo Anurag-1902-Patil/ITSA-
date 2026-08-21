@@ -124,7 +124,7 @@ export const Lid = ({
         className="relative h-[12rem] w-[32rem] rounded-2xl bg-[#010101] p-2">
         <div
           style={{
-            boxShadow: "0px 2px 0px 2px #171717 inset",
+            boxShadow: "0px 2px 0px 2px white inset",
           }}
           className="absolute inset-0 flex items-center justify-center rounded-lg bg-[#010101]">
           <span className="text-white">

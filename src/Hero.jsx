@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { MacbookScroll } from "@/components/ui/macbook-scroll";
 import { Terminal } from "@/components/ui/terminal";
-import Prism from "@/components/ui/Prism";
 import TextType from "@/components/ui/TextType";
 import LiquidEther from "@/components/ui/LiquidEther";
 import { FloatingDock } from "@/components/ui/floating-dock";
@@ -10,7 +9,7 @@ import OptionWheel from "@/components/ui/OptionWheel";
 import DomeGallery from "@/components/ui/DomeGallery"; 
 import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card"; 
 import AccordionGallery from "@/components/ui/AccordionGallery"; 
-import { motion } from "framer-motion"; 
+import { motion, AnimatePresence } from "framer-motion"; 
 import { 
   IconHome, 
   IconCalendarEvent, 
@@ -21,15 +20,10 @@ import {
 export default function Hero() {
   const [showNav, setShowNav] = useState(false);
   const [activeEventIndex, setActiveEventIndex] = useState(0); 
-  
-  const aboutUsRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (aboutUsRef.current) {
-        const rect = aboutUsRef.current.getBoundingClientRect();
-        setShowNav(rect.top <= window.innerHeight * 0.8);
-      }
+      setShowNav(window.scrollY > 50);
     };
     window.addEventListener("scroll", handleScroll);
     handleScroll();
@@ -160,43 +154,21 @@ export default function Hero() {
 
   return (
     <div className="relative w-full bg-black flex flex-col overflow-x-hidden scroll-smooth">
+      
+      {/* 
+        FIXED FULL-SCREEN FLUID BACKGROUND 
+        This is now attached to the viewport so it sits continuously behind everything.
+      */}
+      <div className="fixed inset-0 z-0 w-full h-screen pointer-events-none">
+        <LiquidEther colors={['#5227FF', '#FF9FFC', '#B497CF']} mouseForce={20} cursorSize={100} isViscous={false} viscous={30} iterationsViscous={32} iterationsPoisson={32} resolution={0.5} isBounce={false} autoDemo={true} autoSpeed={0.5} autoIntensity={2.2} takeoverDuration={0.25} autoResumeDelay={3000} autoRampDuration={0.6} />
+      </div>
+
       <div className={`fixed left-1/2 -translate-x-1/2 z-50 w-full flex justify-center pointer-events-auto transition-all duration-700 ease-in-out ${showNav ? "top-6 opacity-100" : "-top-24 opacity-0"}`}>
         <FloatingDock items={navLinks} desktopClassName="bg-black/50 backdrop-blur-md border border-white/10" mobileClassName="translate-y-0" />
       </div>
 
-      <div className="relative z-10 w-full h-screen flex flex-col items-center justify-center">
-        <div className="absolute inset-0 z-0 w-full h-full pointer-events-none">
-          <Prism animationType="rotate" timeScale={0.5} height={3.5} baseWidth={5.5} scale={3.6} hueShift={0} colorFrequency={1} noise={0} glow={1} />
-        </div>
-        <div className="relative z-10 w-full text-center pointer-events-auto px-4">
-          <TextType text={["WELCOME TO ITSA"]} typingSpeed={100} pauseDuration={2000} showCursor={true} cursorCharacter="_" loop={true} className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white uppercase" />
-        </div>
-      </div>
-
-      <div className="relative z-10 w-full flex flex-col items-center justify-start pb-32 pt-10">
-        <div className="absolute inset-0 z-0 w-full h-full pointer-events-none">
-          <LiquidEther colors={['#5227FF', '#FF9FFC', '#B497CF']} mouseForce={20} cursorSize={100} isViscous={false} viscous={30} iterationsViscous={32} iterationsPoisson={32} resolution={0.5} isBounce={false} autoDemo={true} autoSpeed={0.5} autoIntensity={2.2} takeoverDuration={0.25} autoResumeDelay={3000} autoRampDuration={0.6} />
-        </div>
-
-        <div className="relative z-10 w-full min-h-screen flex items-center justify-center">
-          <MacbookScroll title={<span className="hidden"></span>} showGradient={false}>
-            <div className="h-full w-full bg-black flex items-center justify-center p-4">
-              <Terminal 
-                commands={["ssh guest@pvgcoet.edu", "./start_itsa_core.sh", "cat /etc/itsa/info.txt", "echo $SESSION_YEAR"]} 
-                outputs={{ 
-                  0: ["✔ Connected.", "College: PVG’s College of Engineering and Technology, Pune"], 
-                  1: ["Loading student modules...", "Club Name: Information Technology Students Association (ITSA)"], 
-                  2: ["Tagline: By the students, for the students."],
-                  3: ["Academic Year: 2026–27", "✔ System ready."]
-                }} 
-                typingSpeed={45} 
-                delayBetweenCommands={1200} 
-              />
-            </div>
-          </MacbookScroll>
-        </div>
-
-        <div id="home" ref={aboutUsRef} className="relative z-10 w-full min-h-screen flex flex-col items-center justify-center pointer-events-auto px-4 md:px-12 mt-[15vh]">
+      <div id="home" className="relative z-10 w-full min-h-screen flex flex-col items-center justify-center pointer-events-auto px-4 md:px-12 py-24">
+        <div className="relative z-10 w-full flex flex-col items-center justify-center">
             <h3 className="text-sm md:text-lg text-[#FF9FFC] font-mono mb-6 uppercase tracking-widest text-center">Home {'>'} About Us</h3>
             
             <MaskTextHover 
@@ -220,15 +192,31 @@ export default function Hero() {
               </p>
             </div>
         </div>
+      </div>
 
-        {/* EVENTS SECTION - REDESIGNED FOR BETTER DISTRIBUTION & SCROLL SYNC */}
+      <div className="relative z-10 w-full flex flex-col items-center justify-start pb-32 pt-10">
+        <div className="relative z-10 w-full min-h-screen flex items-center justify-center">
+          <MacbookScroll title={<span className="hidden"></span>} showGradient={false}>
+            <div className="h-full w-full bg-black flex items-center justify-center p-4">
+              <Terminal 
+                commands={["ssh guest@pvgcoet.edu", "./start_itsa_core.sh", "cat /etc/itsa/info.txt", "echo $SESSION_YEAR"]} 
+                outputs={{ 
+                  0: ["✔ Connected.", "College: PVG’s College of Engineering and Technology, Pune"], 
+                  1: ["Loading student modules...", "Club Name: Information Technology Students Association (ITSA)"], 
+                  2: ["Tagline: By the students, for the students."],
+                  3: ["Academic Year: 2026–27", "✔ System ready."]
+                }} 
+                typingSpeed={45} 
+                delayBetweenCommands={1200} 
+              />
+            </div>
+          </MacbookScroll>
+        </div>
+
         <div id="events" className="relative z-10 w-full min-h-screen flex flex-col items-center justify-center pointer-events-auto px-4 md:px-12 mt-[35vh]">
           <h3 className="text-sm md:text-lg text-[#B497CF] font-mono mb-8 uppercase tracking-widest text-center">Explore {'>'} Our Events</h3>
           
-          {/* Changed grid layout from 50/50 to a 5/7 ratio to give the gallery more breathing room */}
           <div className="w-full max-w-[1400px] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
-            {/* Left Side: Option Wheel (Col Span 5) */}
             <div className="h-[500px] lg:h-[650px] lg:col-span-5 w-full flex items-center justify-center overflow-hidden">
               <OptionWheel 
                 items={eventItems} 
@@ -240,11 +228,9 @@ export default function Hero() {
               />
             </div>
             
-            {/* Right Side: Sliding Gallery Column (Col Span 7) */}
             <div className="h-[500px] lg:h-[650px] lg:col-span-7 w-full overflow-hidden rounded-xl relative">
               <motion.div 
                 className="w-full h-full flex flex-col"
-                // This physically slides the entire column of galleries up and down to match the text wheel scroll!
                 animate={{ y: `-${activeEventIndex * 100}%` }}
                 transition={{ type: "spring", stiffness: 200, damping: 25 }}
               >
@@ -255,7 +241,6 @@ export default function Hero() {
                 ))}
               </motion.div>
             </div>
-
           </div>
         </div>
 
