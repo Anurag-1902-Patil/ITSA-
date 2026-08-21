@@ -5,7 +5,7 @@ import './AccordionGallery.css';
 
 const AccordionGallery = ({
   items = [],
-  defaultIndex = 2,
+  defaultIndex = 0,
   accentColor = '#ffffff',
   overlayColor = '#060010',
   textColor = '#ffffff',
@@ -22,8 +22,7 @@ const AccordionGallery = ({
   trigger = 'hover',
   showLabels = true,
   grayscale = true,
-  className = '',
-  onItemClick // Custom prop to open the modal!
+  className = ''
 }) => {
   const rootRef = useRef(null);
   const panelRefs = useRef([]);
@@ -36,45 +35,47 @@ const AccordionGallery = ({
   const vertical = orientation === 'vertical';
   const count = items.length;
   const [active, setActive] = useState(Math.min(Math.max(defaultIndex, 0), count - 1));
+  
   const prefersReduced = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
 
-  const applyLayout = useCallback(
-    animate => {
-      const panels = panelRefs.current;
-      if (!panels.length) return;
-      const r = Math.min(Math.max(expandRatio, 0.2), 0.9);
-      const grow = count > 1 ? (r * (count - 1)) / (1 - r) : 1;
-      const mediaSize = mediaSizeRef.current;
-      tlRef.current?.kill();
-      const dur = animate && !prefersReduced ? duration : 0;
-      const tl = gsap.timeline();
-      panels.forEach((panel, i) => {
-        if (!panel) return;
-        const isActive = i === active;
-        const media = mediaRefs.current[i];
-        const bar = barRefs.current[i];
-        const text = textRefs.current[i];
-        const rot = isActive ? 0 : i < active ? tilt : -tilt;
-        const rotProp = vertical ? { rotateX: -rot } : { rotateY: rot };
-        tl.to(panel, { flexGrow: isActive ? grow : 1, ...rotProp, duration: dur, ease }, 0);
-        if (media) {
-          const drift = Math.max(-1.5, Math.min(1.5, active - i));
-          const shift = drift * parallax * mediaSize * 0.06;
-          const gray = grayscale ? (isActive ? 0 : 1) : 0;
-          tl.to(media, { xPercent: -50, yPercent: -50, x: vertical ? 0 : isActive ? 0 : shift, y: vertical ? (isActive ? 0 : shift) : 0, '--ag-gray': gray, '--ag-dim': isActive ? 0 : 0.35, duration: dur, ease }, 0);
+  const applyLayout = useCallback(animate => {
+    const panels = panelRefs.current;
+    if (!panels.length) return;
+    const r = Math.min(Math.max(expandRatio, 0.2), 0.9);
+    const grow = count > 1 ? (r * (count - 1)) / (1 - r) : 1;
+    const mediaSize = mediaSizeRef.current;
+    tlRef.current?.kill();
+    const dur = animate && !prefersReduced ? duration : 0;
+    const tl = gsap.timeline();
+    
+    panels.forEach((panel, i) => {
+      if (!panel) return;
+      const isActive = i === active;
+      const media = mediaRefs.current[i];
+      const bar = barRefs.current[i];
+      const text = textRefs.current[i];
+      const rot = isActive ? 0 : i < active ? tilt : -tilt;
+      const rotProp = vertical ? { rotateX: -rot } : { rotateY: rot };
+      
+      tl.to(panel, { flexGrow: isActive ? grow : 1, ...rotProp, duration: dur, ease }, 0);
+      
+      if (media) {
+        const drift = Math.max(-1.5, Math.min(1.5, active - i));
+        const shift = drift * parallax * mediaSize * 0.06;
+        const gray = grayscale ? (isActive ? 0 : 1) : 0;
+        tl.to(media, { xPercent: -50, yPercent: -50, x: vertical ? 0 : isActive ? 0 : shift, y: vertical ? (isActive ? 0 : shift) : 0, '--ag-gray': gray, '--ag-dim': isActive ? 0 : 0.35, duration: dur, ease }, 0);
+      }
+      
+      if (showLabels && bar && text) {
+        if (isActive) {
+          tl.to([bar, text], { opacity: 1, x: 0, duration: dur, ease, stagger: prefersReduced ? 0 : stagger }, 0);
+        } else {
+          tl.to([bar, text], { opacity: 0, x: -14, duration: dur * 0.6, ease }, 0);
         }
-        if (showLabels && bar && text) {
-          if (isActive) {
-            tl.to([bar, text], { opacity: 1, x: 0, duration: dur, ease, stagger: prefersReduced ? 0 : stagger }, 0);
-          } else {
-            tl.to([bar, text], { opacity: 0, x: -14, duration: dur * 0.6, ease }, 0);
-          }
-        }
-      });
-      tlRef.current = tl;
-    },
-    [active, count, expandRatio, duration, ease, vertical, tilt, parallax, grayscale, showLabels, stagger, prefersReduced]
-  );
+      }
+    });
+    tlRef.current = tl;
+  }, [active, count, expandRatio, duration, ease, vertical, tilt, parallax, grayscale, showLabels, stagger, prefersReduced]);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -100,17 +101,7 @@ const AccordionGallery = ({
   }, [applyLayout]);
 
   const handleEnter = i => { if (trigger === 'hover') setActive(i); };
-  
-  const handleClick = (i, e, item) => {
-    e.preventDefault();
-    if (i !== active) {
-      setActive(i);
-    } 
-    // Trigger the modal if clicked!
-    if (onItemClick) {
-      onItemClick(item);
-    }
-  };
+  const handleClick = (i, e) => { if (i !== active) { e.preventDefault(); setActive(i); } };
 
   return (
     <div
@@ -127,20 +118,42 @@ const AccordionGallery = ({
             ref={el => (panelRefs.current[i] = el)}
             className={`ag-panel${isActive ? ' ag-panel--active' : ''}`}
             style={{ borderRadius: `${radius}px` }}
-            onClick={e => handleClick(i, e, item)}
+            onClick={e => handleClick(i, e)}
             onMouseEnter={() => handleEnter(i)}
             role="listitem"
           >
             <span className="ag-panel__frame">
               <span className="ag-panel__media" ref={el => (mediaRefs.current[i] = el)}>
-                <img src={item.image} alt={item.label} draggable="false" />
+                <img src={item.image} alt={item.alt || item.label || ''} style={item.style || {}} draggable="false" />
               </span>
               <span className="ag-panel__overlay" aria-hidden="true" />
+              
+              {/* CUSTOM ADDITION: If the card has members, render them in the center when active! */}
+              {item.members && (
+                <div 
+                  className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/60 backdrop-blur-md transition-opacity duration-700 pointer-events-none"
+                  style={{ opacity: isActive ? 1 : 0 }}
+                >
+                  <h4 className="text-[#FF9FFC] font-mono text-xs md:text-sm mb-6 uppercase tracking-widest border-b border-white/20 pb-2">
+                    Team Members
+                  </h4>
+                  <div className="flex flex-col gap-3 md:gap-4 items-center">
+                    {item.members.map((member, idx) => (
+                      <span key={idx} className="text-white/90 font-medium text-lg md:text-2xl tracking-wide">
+                        {member}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </span>
+            
             {showLabels && (
               <span className="ag-panel__label" aria-hidden="true">
                 <span className="ag-panel__bar" ref={el => (barRefs.current[i] = el)} />
-                <span className="ag-panel__text" ref={el => (textRefs.current[i] = el)}>{item.label}</span>
+                <span className="ag-panel__text" ref={el => (textRefs.current[i] = el)}>
+                  {item.label}
+                </span>
               </span>
             )}
           </div>
