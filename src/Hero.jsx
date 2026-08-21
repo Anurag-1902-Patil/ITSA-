@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState } from "react";
 import { MacbookScroll } from "@/components/ui/macbook-scroll";
 import { Terminal } from "@/components/ui/terminal";
 import TextType from "@/components/ui/TextType";
@@ -9,27 +9,17 @@ import OptionWheel from "@/components/ui/OptionWheel";
 import DomeGallery from "@/components/ui/DomeGallery"; 
 import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card"; 
 import AccordionGallery from "@/components/ui/AccordionGallery"; 
-import { motion, AnimatePresence } from "framer-motion"; 
+import Lanyard from "@/components/ui/Lanyard";
+import { motion } from "framer-motion"; 
 import { 
   IconHome, 
   IconCalendarEvent, 
   IconUsers, 
   IconPhone 
 } from "@tabler/icons-react";
-import { objectPosition } from "three/tsl";
 
 export default function Hero() {
-  const [showNav, setShowNav] = useState(false);
   const [activeEventIndex, setActiveEventIndex] = useState(0); 
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowNav(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const navLinks = [
     { title: "Home", icon: <IconHome className="h-full w-full text-neutral-500" />, href: "#home" },
@@ -38,7 +28,16 @@ export default function Hero() {
     { title: "Contact Us", icon: <IconPhone className="h-full w-full text-neutral-500" />, href: "#contact" },
   ];
 
-  const eventItems = ["Hackathons", "Technical Sessions", "Workshops", "Coding Competitions", "Guest Sessions", "Student Events", "Industry Interaction", "Community Activities"];
+  const eventItems = [
+    "Hackathons", 
+    "Technical Sessions", 
+    "Workshops", 
+    "Coding Competitions", 
+    "Guest Sessions", 
+    "Student Events", 
+    "Industry Interaction", 
+    "Community Activities"
+  ];
   
   const eventImageSets = [
     [
@@ -93,16 +92,22 @@ export default function Hero() {
 
   const teamDepartments = [
     {
-      id: "web", title: "WEB TEAM", description: "The architects behind our digital presence.", accent: "#FF9FFC",
+      id: "web", 
+      title: "WEB TEAM", 
+      description: "The architects behind our digital presence.", 
+      accent: "#FF9FFC",
       items: [
         { image: "/team/Harsh Baviskar_WebTeam.jpg", label: "Harsh Baviskar - Head", style: { objectFit: "cover", objectPosition: "center 25%", transform: "scale(1)"} }, 
-        { image: "/team/Soham_Kangle_Web_Head.png", label: "Soham Kangle - Head", style: { objectFit: "cover", objectPosition: "center 50%" }  },
-        { image: "/team/Screenshot 2026-08-21 232737.png", label: "Hussain Patanwala - Co-head", objectFit: "cover", objectPosition: "center -10%", transform: "scale(0.9)" }, 
+        { image: "/team/Soham_Kangle_Web_Head.png", label: "Soham Kangle - Head", style: { objectFit: "cover", objectPosition: "center 50%" } },
+        { image: "/team/Screenshot 2026-08-21 232737.png", label: "Hussain Patanwala - Co-head", style: { objectFit: "cover", objectPosition: "center -10%", transform: "scale(0.9)" } }, 
         { image: "/team/backgroundforteam.jpeg", label: "View Members", members: ["Bhagyashree Badgujar", "Vedant Ghevade", "Akshay Jain", "Pranjal Gupta", "Pranav Joshi", "Shravan Chavan", "Madhura Kulkarni", "Rishi Agrawal", "Anurag Patil", "Sanskar Dingare", "Tilak Nagikar"] }
       ]
     },
     {
-      id: "tech", title: "TECH TEAM", description: "The core engine driving technical innovation and problem-solving.", accent: "#B497CF",
+      id: "tech", 
+      title: "TECH TEAM", 
+      description: "The core engine driving technical innovation and problem-solving.", 
+      accent: "#B497CF",
       items: [
         { image: "/team/AradhanaHingane_TechHead.png", label: "Aradhana Hingane - Head", style: { objectFit: "cover", objectPosition: "center 10%" } },
         { image: "/team/Bhakti Vankhade Tech_Core.png", label: "Bhakti Vankhade - Co-head", style: { objectFit: "cover", objectPosition: "center 10%" } },
@@ -110,16 +115,22 @@ export default function Hero() {
       ]
     },
     {
-      id: "event", title: "EVENT MANAGEMENT", description: "Executing flawless events and creating unforgettable experiences.", accent: "#5227FF",
+      id: "event", 
+      title: "EVENT MANAGEMENT", 
+      description: "Executing flawless events and creating unforgettable experiences.", 
+      accent: "#5227FF",
       items: [
-        { image: "/team/Sanika Deokar event head.jpg", label: "Sanika Deokar - Head", style: {objectFit: "cover",objectPosition: "center 65%", transform: "scale(1.2)"} },
+        { image: "/team/Sanika Deokar event head.jpg", label: "Sanika Deokar - Head", style: {objectFit: "cover", objectPosition: "center 65%", transform: "scale(1.2)"} },
         { image: "/team/sakshi_rajmane_event_head.png", label: "Sakshi Rajmane - Head" },
         { image: "/team/Vaibhav Bagul.jpg", label: "Vaibhav Bagul - Co-head" }, 
-        { image: "/team/backgroundforteam.jpeg", label: "View Members", columns: 2,  members: ["Shruti Rupnar", "Prajakta Mahadik", "Atharava Gore", "Gayatri Lonsane", "Disha Shelke", "Shravan Ganjare", "Viraj Malshikare", "Deep Lokhande", "Dyaneshwar Khodake", "Mansi Phalke", "Hridaya Khare", "Sarvesh Gholap", "Bhumika Kalambe", "Shreya Bhurse", "Tejaswini Mantode", "Rutuja Chambare"], style: {frontsize: "1rem"} }
+        { image: "/team/backgroundforteam.jpeg", label: "View Members", columns: 2, members: ["Shruti Rupnar", "Prajakta Mahadik", "Atharava Gore", "Gayatri Lonsane", "Disha Shelke", "Shravan Ganjare", "Viraj Malshikare", "Deep Lokhande", "Dyaneshwar Khodake", "Mansi Phalke", "Hridaya Khare", "Sarvesh Gholap", "Bhumika Kalambe", "Shreya Bhurse", "Tejaswini Mantode", "Rutuja Chambare"], style: {fontSize: "1rem"} }
       ]
     },
     {
-      id: "social", title: "SOCIAL MEDIA TEAM", description: "Building our community and spreading the word.", accent: "#FF9FFC",
+      id: "social", 
+      title: "SOCIAL MEDIA TEAM", 
+      description: "Building our community and spreading the word.", 
+      accent: "#FF9FFC",
       items: [
         { image: "/team/Prem_Jagtap_Media_Head.HEIC", label: "Prem Jagtap - Head", style: {objectPosition: "70% 40%", transform: "scale(1.2)"} }, 
         { image: "/team/Sujal-Nanaware.jpg", label: "Sujal Nanaware - Co-head", style: {objectPosition: "center 70%"} }, 
@@ -127,15 +138,21 @@ export default function Hero() {
       ]
     },
     {
-      id: "pr", title: "OPERATIONS & PR", description: "Managing logistics and building industry relationships.", accent: "#B497CF",
+      id: "pr", 
+      title: "OPERATIONS & PR", 
+      description: "Managing logistics and building industry relationships.", 
+      accent: "#B497CF",
       items: [
         { image: "/team/Aryan Dhamdhere Ops and PR Head.png", label: "Aryan Dhamdhere - Head", style: { objectFit: "cover", objectPosition: "center 10%" } },
-        { image: "/team/Tejas Shinde Ops & PR Core Member.jpg", label: "Tejas Shinde - Co-head",  style: { objectFit: "cover", objectPosition: "center 33%", transform: "scale(2)" } },
+        { image: "/team/Tejas Shinde Ops & PR Core Member.jpg", label: "Tejas Shinde - Co-head", style: { objectFit: "cover", objectPosition: "center 33%", transform: "scale(2)" } },
         { image: "/team/backgroundforteam.jpeg", label: "View Members", members: ["Nachiket Bedekar", "Siddhi Jain", "Om Muli", "Monisha Gowda", "Ayusha Kale", "Sham Patole", "Shardul Hawaldar", "Sanika Mohite", "Sayali Talekar", "Rutuja Burkule", "Darshika Atram"] }
       ]
     },
     {
-      id: "design", title: "DESIGN & PRODUCTION", description: "Crafting the visual identity and aesthetic of ITSA.", accent: "#5227FF",
+      id: "design", 
+      title: "DESIGN & PRODUCTION", 
+      description: "Crafting the visual identity and aesthetic of ITSA.", 
+      accent: "#5227FF",
       items: [
         { image: "/team/rutraksh.png", label: "Rudraksha Shete - Head" }, 
         { image: "/team/Aditya_Kulkarni_DesignCore.jpg", label: "Aditya Kulkarni - Co-head", style: {objectFit: "cover", objectPosition: "center 10%", transform: "scale(1.1)"} }, 
@@ -144,9 +161,12 @@ export default function Hero() {
       ]
     },
     {
-      id: "finance", title: "FINANCE TEAM", description: "Sustaining the organization with smart budgeting and sponsorship.", accent: "#FF9FFC",
+      id: "finance", 
+      title: "FINANCE TEAM", 
+      description: "Sustaining the organization with smart budgeting and sponsorship.", 
+      accent: "#FF9FFC",
       items: [
-        { image: "/team/Harsh_Navare_Finance_Head.jpg", label: "Harsh Navare - Head" , style: { objectFit: "cover", objectPosition: "center 10%" }},
+        { image: "/team/Harsh_Navare_Finance_Head.jpg", label: "Harsh Navare - Head", style: { objectFit: "cover", objectPosition: "center 10%" } },
         { image: "/team/Raj Borade - Finance Head.jpeg", label: "Raj Borade - Head" }, 
         { image: "/team/backgroundforteam.jpeg", label: "View Members", members: ["Vedant Ghevade", "Sushrut Paygude", "Devansh Agrawal", "Avanti Kannawar", "Ayush"] }
       ]
@@ -156,28 +176,58 @@ export default function Hero() {
   return (
     <div className="relative w-full bg-black flex flex-col overflow-x-hidden scroll-smooth">
       
+      {/* Background Layer */}
       <div className="fixed inset-0 z-0 w-full h-screen pointer-events-none">
-        <LiquidEther colors={['#FFFFFF', '#8ED6FF', '#4A90E2']} mouseForce={20} cursorSize={100} isViscous={false} viscous={30} iterationsViscous={32} iterationsPoisson={32} resolution={0.5} isBounce={false} autoDemo={true} autoSpeed={0.5} autoIntensity={2.2} takeoverDuration={0.25} autoResumeDelay={3000} autoRampDuration={0.6} />
+        <LiquidEther 
+          colors={['#FFFFFF', '#8ED6FF', '#4A90E2']} 
+          mouseForce={20} 
+          cursorSize={100} 
+          isViscous={false} 
+          viscous={30} 
+          iterationsViscous={32} 
+          iterationsPoisson={32} 
+          resolution={0.5} 
+          isBounce={false} 
+          autoDemo={true} 
+          autoSpeed={0.5} 
+          autoIntensity={2.2} 
+          takeoverDuration={0.25} 
+          autoResumeDelay={3000} 
+          autoRampDuration={0.6} 
+        />
       </div>
 
-      <div className={`fixed left-1/2 -translate-x-1/2 z-50 w-full flex justify-center pointer-events-auto transition-all duration-700 ease-in-out ${showNav ? "top-6 opacity-100" : "-top-24 opacity-0"}`}>
-        <FloatingDock items={navLinks} desktopClassName="bg-black/50 backdrop-blur-md border border-white/10" mobileClassName="translate-y-0" />
+      {/* Permanently Fixed Full-Width Header */}
+      <div className="fixed top-0 left-0 z-[100] w-full pt-6 pb-6 bg-black/90 backdrop-blur-xl border-b border-white/5 flex justify-center pointer-events-auto">
+        <FloatingDock 
+          items={navLinks} 
+          desktopClassName="bg-black/60 backdrop-blur-lg border border-white/15 shadow-2xl" 
+          mobileClassName="translate-y-0" 
+        />
       </div>
 
-      <div id="home" className="relative z-10 w-full min-h-screen flex flex-col items-center justify-center pointer-events-auto px-4 md:px-12 py-24">
-        <div className="relative z-10 w-full flex flex-col items-center justify-center">
-            <h3 className="text-sm md:text-lg text-[#FF9FFC] font-mono mb-6 uppercase tracking-widest text-center">Home {'>'} About Us</h3>
+      {/* Hero / About Section */}
+      <div id="home" className="relative z-10 w-full min-h-screen flex flex-col lg:grid lg:grid-cols-2 items-center justify-center pointer-events-auto px-4 md:px-12 pt-32 pb-24 gap-12">
+        
+        {/* Left Column: Text Elements */}
+        <div className="relative z-20 w-full flex flex-col items-center lg:items-start justify-center">
+            <h3 className="text-sm md:text-lg text-[#FF9FFC] font-mono mb-6 uppercase tracking-widest text-center lg:text-left w-full">
+              Home {'>'} About Us
+            </h3>
             
-            <MaskTextHover 
-              baseText={[{ text: "Information Technology", color: "rgba(255,255,255,0.15)" }, { text: "Students Association (ITSA)", color: "rgba(255,255,255,0.15)" }]} 
-              revealText={[{ text: "Information Technology", color: "#ffffff" }, { text: "Students Association (ITSA)", color: "#FF9FFC" }]} 
-              maskSize={350} 
-              className="w-full py-10" 
-              baseLayerClassName="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter" 
-              revealLayerClassName="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter" 
-            />
+            {/* Wrapped in a relative container to align the hover mask layers perfectly */}
+            <div className="relative w-full flex flex-col items-center lg:items-start">
+              <MaskTextHover 
+                baseText={[{ text: "Information Technology", color: "rgba(255,255,255,0.15)" }, { text: "Students Association (ITSA)", color: "rgba(255,255,255,0.15)" }]} 
+                revealText={[{ text: "Information Technology", color: "#ffffff" }, { text: "Students Association (ITSA)", color: "#FF9FFC" }]} 
+                maskSize={350} 
+                className="w-full py-10" 
+                baseLayerClassName="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter text-center lg:text-left" 
+                revealLayerClassName="absolute inset-0 text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter text-center lg:text-left pointer-events-none" 
+              />
+            </div>
 
-            <div className="max-w-4xl mt-12 text-center text-neutral-300 space-y-6 text-lg md:text-xl font-light leading-relaxed">
+            <div className="max-w-2xl mt-8 text-center lg:text-left text-neutral-300 space-y-6 text-base md:text-lg font-light leading-relaxed">
               <p>
                 <strong className="text-white font-semibold">Information Technology Students Association (ITSA)</strong> is a student-driven association of the Information Technology Department at PVG’s College of Engineering and Technology, Pune.
               </p>
@@ -189,8 +239,24 @@ export default function Hero() {
               </p>
             </div>
         </div>
+
+        {/* Right Column: Lanyard 3D Component */}
+        <div className="absolute -top-52 -right-[20vw] w-[150vw] lg:w-[80vw] h-[130%] z-30 pointer-events-none">
+          <div className="w-full h-full pointer-events-auto">
+            <Lanyard 
+              position={[0, 0, 30]} 
+              fov={20} 
+              gravity={[0, -80, -30]} 
+              frontImage="/team/logo.png" 
+              backImage="/team/logo.png"
+              imageFit="contain" 
+            />
+          </div>
+        </div>
+          
       </div>
 
+      {/* Lower Sections */}
       <div className="relative z-10 w-full flex flex-col items-center justify-start pb-32 pt-10">
         
         <div className="relative z-10 w-full flex items-center justify-center mb-10">
@@ -211,7 +277,6 @@ export default function Hero() {
           </MacbookScroll>
         </div>
 
-        {/* FIXED: Massive top margin to let the Macbook safely scroll out of view before this appears */}
         <div id="events" className="relative z-10 w-full min-h-screen flex flex-col items-center justify-center pointer-events-auto px-4 md:px-12 mt-[50vh]">
           <h3 className="text-sm md:text-lg text-[#B497CF] font-mono mb-8 uppercase tracking-widest text-center">Explore {'>'} Our Events</h3>
           
@@ -287,4 +352,4 @@ export default function Hero() {
       </div>
     </div>
   );
-} 
+}

@@ -4,6 +4,7 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
+  assetsInclude: ['**/*.glb'], // <-- Added here to handle 3D models
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),

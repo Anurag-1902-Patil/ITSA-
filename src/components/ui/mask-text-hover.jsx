@@ -55,27 +55,44 @@ const MaskTextHover = ({
     };
 
     return (
-        <div ref={containerRef} className={cn("relative flex items-center justify-center overflow-hidden py-20 px-4", className)} style={backgroundColor ? { backgroundColor } : undefined} onMouseMove={handleMouseMove} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
-            {/* Base Layer (Bottom) */}
-            <div className={cn("w-full h-full flex flex-col items-center justify-center text-center font-bold tracking-tight text-white/20 select-none", baseLayerClassName)}>
-                {renderText(baseText)}
-            </div>
- 
-            {/* Revealed Layer (Top) */}
-            <motion.div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{
-                WebkitMaskImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'50\' fill=\'black\'/%3E%3C/svg%3E")',
-                maskImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'50\' fill=\'black\'/%3E%3C/svg%3E")',
-                WebkitMaskRepeat: 'no-repeat',
-                maskRepeat: 'no-repeat',
-                WebkitMaskSize: maskSizeStyle,
-                maskSize: maskSizeStyle,
-                WebkitMaskPosition: maskPosition,
-                maskPosition: maskPosition,
-            }}>
-                <div className={cn("w-full h-full flex flex-col items-center justify-center text-center font-bold tracking-tight text-white select-none", revealLayerClassName)} style={maskColor ? { backgroundColor: maskColor } : undefined}>
-                    {renderText(revealText)}
+        <div 
+            className={cn("flex items-center justify-center overflow-hidden py-20 px-4", className)} 
+            style={backgroundColor ? { backgroundColor } : undefined} 
+            onMouseMove={handleMouseMove} 
+            onMouseEnter={() => setIsHovered(true)} 
+            onMouseLeave={() => setIsHovered(false)}
+        >
+            {/* Inner Wrapper: Removes padding conflict to guarantee pixel-perfect overlap */}
+            <div ref={containerRef} className="relative flex items-center justify-center">
+                
+                {/* Base Layer (Bottom) */}
+                <div className={cn("w-full h-full flex flex-col items-center justify-center text-center font-bold tracking-tight text-white/20 select-none", baseLayerClassName)}>
+                    {renderText(baseText)}
                 </div>
-            </motion.div>
+
+                {/* Revealed Layer (Top) */}
+                <motion.div 
+                    className="absolute inset-0 flex items-center justify-center pointer-events-none" 
+                    style={{
+                        WebkitMaskImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'50\' fill=\'black\'/%3E%3C/svg%3E")',
+                        maskImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'50\' fill=\'black\'/%3E%3C/svg%3E")',
+                        WebkitMaskRepeat: 'no-repeat',
+                        maskRepeat: 'no-repeat',
+                        WebkitMaskSize: maskSizeStyle,
+                        maskSize: maskSizeStyle,
+                        WebkitMaskPosition: maskPosition,
+                        maskPosition: maskPosition,
+                    }}
+                >
+                    <div 
+                        className={cn("w-full h-full flex flex-col items-center justify-center text-center font-bold tracking-tight text-white select-none", revealLayerClassName)} 
+                        style={maskColor ? { backgroundColor: maskColor } : undefined}
+                    >
+                        {renderText(revealText)}
+                    </div>
+                </motion.div>
+                
+            </div>
         </div>
     );
 };
