@@ -16,6 +16,7 @@ import {
   IconUsers, 
   IconPhone 
 } from "@tabler/icons-react";
+import { objectPosition } from "three/tsl";
 
 export default function Hero() {
   const [showNav, setShowNav] = useState(false);
@@ -111,17 +112,17 @@ export default function Hero() {
     {
       id: "event", title: "EVENT MANAGEMENT", description: "Executing flawless events and creating unforgettable experiences.", accent: "#5227FF",
       items: [
-        { image: "/team/Sanika Deokar event head.jpg", label: "Sanika Deokar - Head" },
+        { image: "/team/Sanika Deokar event head.jpg", label: "Sanika Deokar - Head", style: {objectFit: "cover",objectPosition: "center 65%", transform: "scale(1.2)"} },
         { image: "/team/sakshi_rajmane_event_head.png", label: "Sakshi Rajmane - Head" },
-        { image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=900", label: "Vaibhav Bagul - Co-head" }, 
+        { image: "/team/Vaibhav Bagul.jpg", label: "Vaibhav Bagul - Co-head" }, 
         { image: "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?q=80&w=900", label: "View Members", columns: 2,  members: ["Shruti Rupnar", "Prajakta Mahadik", "Atharava Gore", "Gayatri Lonsane", "Disha Shelke", "Shravan Ganjare", "Viraj Malshikare", "Deep Lokhande", "Dyaneshwar Khodake", "Mansi Phalke", "Hridaya Khare", "Sarvesh Gholap", "Bhumika Kalambe", "Shreya Bhurse", "Tejaswini Mantode", "Rutuja Chambare"], style: {frontsize: "1rem"} }
       ]
     },
     {
       id: "social", title: "SOCIAL MEDIA TEAM", description: "Building our community and spreading the word.", accent: "#FF9FFC",
       items: [
-        { image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=900", label: "Prem Jagtap - Head" }, 
-        { image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=900", label: "Sujal Nanaware - Co-head" }, 
+        { image: "/team/Prem_Jagtap_Media_Head.HEIC", label: "Prem Jagtap - Head", style: {objectPosition: "center 40%"} }, 
+        { image: "/team/Sujal-Nanaware.jpg", label: "Sujal Nanaware - Co-head", style: {objectPosition: "center 70%"} }, 
         { image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=900", label: "View Members", members: ["Prithviraj Nikam", "Riddhi Limje", "Avadhoot Jagtap", "Naureen Mulla", "Sandhya Godhade", "Samradnyee Gaikwad", "Dyanashri Donde", "Virendra Kakade"] }
       ]
     },
@@ -136,8 +137,8 @@ export default function Hero() {
     {
       id: "design", title: "DESIGN & PRODUCTION", description: "Crafting the visual identity and aesthetic of ITSA.", accent: "#5227FF",
       items: [
-        { image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=900", label: "Rudraksha Shete - Head" }, 
-        { image: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=900", label: "Aditya Kulkarni - Co-head" }, 
+        { image: "/team/rutraksh.png", label: "Rudraksha Shete - Head" }, 
+        { image: "/team/Aditya_Kulkarni_DesignCore.jpg", label: "Aditya Kulkarni - Co-head", style: {objectFit: "cover", objectPosition: "center 10%", transform: "scale(1.1)"} }, 
         { image: "/team/Neevan Redkar DnP Core.jpeg", label: "Neevan Redkar - Co-head", style: { objectFit: "cover", objectPosition: "center 30%" } },
         { image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=900", label: "View Members", members: ["Om Waghmare", "Nidhi Patil", "Dev Kulriya", "Soham Katkar", "Tanushree Kulkarni"] }
       ]
@@ -146,7 +147,7 @@ export default function Hero() {
       id: "finance", title: "FINANCE TEAM", description: "Sustaining the organization with smart budgeting and sponsorship.", accent: "#FF9FFC",
       items: [
         { image: "/team/Harsh_Navare_Finance_Head.jpg", label: "Harsh Navare - Head" , style: { objectFit: "cover", objectPosition: "center 10%" }},
-        { image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=900", label: "Raj Borade - Head" }, 
+        { image: "/team/Raj Borade - Finance Head.jpeg", label: "Raj Borade - Head" }, 
         { image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=900", label: "View Members", members: ["Vedant Ghevade", "Sushrut Paygude", "Devansh Agrawal", "Avanti Kannawar", "Ayush"] }
       ]
     }
