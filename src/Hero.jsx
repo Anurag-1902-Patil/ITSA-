@@ -98,7 +98,7 @@ export default function Hero() {
         { image: "/team/Harsh Baviskar_WebTeam.jpg", label: "Harsh Baviskar - Head", style: { objectFit: "cover", objectPosition: "center 25%", transform: "scale(1)"} }, 
         { image: "/team/Soham_Kangle_Web_Head.png", label: "Soham Kangle - Head", style: { objectFit: "cover", objectPosition: "center 50%" }  },
         { image: "/team/Screenshot 2026-08-21 232737.png", label: "Hussain Patanwala - Co-head", objectFit: "cover", objectPosition: "center -10%", transform: "scale(0.9)" }, 
-        { image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=900", label: "View Members", members: ["Bhagyashree Badgujar", "Vedant Ghevade", "Akshay Jain", "Pranjal Gupta", "Pranav Joshi", "Shravan Chavan", "Madhura Kulkarni", "Rishi Agrawal", "Anurag Patil", "Sanskar Dingare", "Tilak Nagikar"] }
+        { image: "/team/backgroundforteam.jpeg", label: "View Members", members: ["Bhagyashree Badgujar", "Vedant Ghevade", "Akshay Jain", "Pranjal Gupta", "Pranav Joshi", "Shravan Chavan", "Madhura Kulkarni", "Rishi Agrawal", "Anurag Patil", "Sanskar Dingare", "Tilak Nagikar"] }
       ]
     },
     {
@@ -106,7 +106,7 @@ export default function Hero() {
       items: [
         { image: "/team/AradhanaHingane_TechHead.png", label: "Aradhana Hingane - Head", style: { objectFit: "cover", objectPosition: "center 10%" } },
         { image: "/team/Bhakti Vankhade Tech_Core.png", label: "Bhakti Vankhade - Co-head", style: { objectFit: "cover", objectPosition: "center 10%" } },
-        { image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=900", label: "View Members", members: ["Snehal Narale", "Varad Gupta", "Vinod Mangate", "Prasad Dabhade", "Aryan Rohada", "Omkar Malve", "Sumit Khodake", "Harshwardhan Pandit", "Siddhant Shilawant"] }
+        { image: "/team/backgroundforteam.jpeg", label: "View Members", members: ["Snehal Narale", "Varad Gupta", "Vinod Mangate", "Prasad Dabhade", "Aryan Rohada", "Omkar Malve", "Sumit Khodake", "Harshwardhan Pandit", "Siddhant Shilawant"] }
       ]
     },
     {
@@ -115,15 +115,15 @@ export default function Hero() {
         { image: "/team/Sanika Deokar event head.jpg", label: "Sanika Deokar - Head", style: {objectFit: "cover",objectPosition: "center 65%", transform: "scale(1.2)"} },
         { image: "/team/sakshi_rajmane_event_head.png", label: "Sakshi Rajmane - Head" },
         { image: "/team/Vaibhav Bagul.jpg", label: "Vaibhav Bagul - Co-head" }, 
-        { image: "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?q=80&w=900", label: "View Members", columns: 2,  members: ["Shruti Rupnar", "Prajakta Mahadik", "Atharava Gore", "Gayatri Lonsane", "Disha Shelke", "Shravan Ganjare", "Viraj Malshikare", "Deep Lokhande", "Dyaneshwar Khodake", "Mansi Phalke", "Hridaya Khare", "Sarvesh Gholap", "Bhumika Kalambe", "Shreya Bhurse", "Tejaswini Mantode", "Rutuja Chambare"], style: {frontsize: "1rem"} }
+        { image: "/team/backgroundforteam.jpeg", label: "View Members", columns: 2,  members: ["Shruti Rupnar", "Prajakta Mahadik", "Atharava Gore", "Gayatri Lonsane", "Disha Shelke", "Shravan Ganjare", "Viraj Malshikare", "Deep Lokhande", "Dyaneshwar Khodake", "Mansi Phalke", "Hridaya Khare", "Sarvesh Gholap", "Bhumika Kalambe", "Shreya Bhurse", "Tejaswini Mantode", "Rutuja Chambare"], style: {frontsize: "1rem"} }
       ]
     },
     {
       id: "social", title: "SOCIAL MEDIA TEAM", description: "Building our community and spreading the word.", accent: "#FF9FFC",
       items: [
-        { image: "/team/Prem_Jagtap_Media_Head.HEIC", label: "Prem Jagtap - Head", style: {objectPosition: "center 40%"} }, 
+        { image: "/team/Prem_Jagtap_Media_Head.HEIC", label: "Prem Jagtap - Head", style: {objectPosition: "70% 40%", transform: "scale(1.2)"} }, 
         { image: "/team/Sujal-Nanaware.jpg", label: "Sujal Nanaware - Co-head", style: {objectPosition: "center 70%"} }, 
-        { image: "/team/socialteam.png", label: "View Members", members: ["Prithviraj Nikam", "Riddhi Limje", "Avadhoot Jagtap", "Naureen Mulla", "Sandhya Godhade", "Samradnyee Gaikwad", "Dyanashri Donde", "Virendra Kakade"] }
+        { image: "/team/backgroundforteam.jpeg", label: "View Members", members: ["Prithviraj Nikam", "Riddhi Limje", "Avadhoot Jagtap", "Naureen Mulla", "Sandhya Godhade", "Samradnyee Gaikwad", "Dyanashri Donde", "Virendra Kakade"] }
       ]
     },
     {
@@ -131,7 +131,7 @@ export default function Hero() {
       items: [
         { image: "/team/Aryan Dhamdhere Ops and PR Head.png", label: "Aryan Dhamdhere - Head", style: { objectFit: "cover", objectPosition: "center 10%" } },
         { image: "/team/Tejas Shinde Ops & PR Core Member.jpg", label: "Tejas Shinde - Co-head",  style: { objectFit: "cover", objectPosition: "center 33%", transform: "scale(2)" } },
-        { image: "/team/opsteam.jpg", label: "View Members", members: ["Nachiket Bedekar", "Siddhi Jain", "Om Muli", "Monisha Gowda", "Ayusha Kale", "Sham Patole", "Shardul Hawaldar", "Sanika Mohite", "Sayali Talekar", "Rutuja Burkule", "Darshika Atram"] }
+        { image: "/team/backgroundforteam.jpeg", label: "View Members", members: ["Nachiket Bedekar", "Siddhi Jain", "Om Muli", "Monisha Gowda", "Ayusha Kale", "Sham Patole", "Shardul Hawaldar", "Sanika Mohite", "Sayali Talekar", "Rutuja Burkule", "Darshika Atram"] }
       ]
     },
     {
@@ -140,7 +140,7 @@ export default function Hero() {
         { image: "/team/rutraksh.png", label: "Rudraksha Shete - Head" }, 
         { image: "/team/Aditya_Kulkarni_DesignCore.jpg", label: "Aditya Kulkarni - Co-head", style: {objectFit: "cover", objectPosition: "center 10%", transform: "scale(1.1)"} }, 
         { image: "/team/Neevan Redkar DnP Core.jpeg", label: "Neevan Redkar - Co-head", style: { objectFit: "cover", objectPosition: "center 30%" } },
-        { image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=900", label: "View Members", members: ["Om Waghmare", "Nidhi Patil", "Dev Kulriya", "Soham Katkar", "Tanushree Kulkarni"] }
+        { image: "/team/backgroundforteam.jpeg", label: "View Members", members: ["Om Waghmare", "Nidhi Patil", "Dev Kulriya", "Soham Katkar", "Tanushree Kulkarni"] }
       ]
     },
     {
@@ -148,7 +148,7 @@ export default function Hero() {
       items: [
         { image: "/team/Harsh_Navare_Finance_Head.jpg", label: "Harsh Navare - Head" , style: { objectFit: "cover", objectPosition: "center 10%" }},
         { image: "/team/Raj Borade - Finance Head.jpeg", label: "Raj Borade - Head" }, 
-        { image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=900", label: "View Members", members: ["Vedant Ghevade", "Sushrut Paygude", "Devansh Agrawal", "Avanti Kannawar", "Ayush"] }
+        { image: "/team/backgroundforteam.jpeg", label: "View Members", members: ["Vedant Ghevade", "Sushrut Paygude", "Devansh Agrawal", "Avanti Kannawar", "Ayush"] }
       ]
     }
   ];
