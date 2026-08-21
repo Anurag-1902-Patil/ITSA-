@@ -5,10 +5,11 @@ import Prism from "@/components/ui/Prism";
 import TextType from "@/components/ui/TextType";
 import LiquidEther from "@/components/ui/LiquidEther";
 import { FloatingDock } from "@/components/ui/floating-dock";
-import {LoopingWords} from "@/components/ui/looping-words";
+import { LoopingWords } from "@/components/ui/looping-words";
 import MaskTextHover from "@/components/ui/mask-text-hover"; 
-import OptionWheel from "@/components/ui/OptionWheel"; // <-- Imported OptionWheel
-import { AnimatePresence, motion } from "framer-motion"; // <-- Imported for Gallery Transitions
+import OptionWheel from "@/components/ui/OptionWheel"; 
+import DomeGallery from "@/components/ui/DomeGallery"; // <-- Imported DomeGallery!
+import { AnimatePresence, motion } from "framer-motion"; 
 import { 
   IconHome, 
   IconCalendarEvent, 
@@ -19,7 +20,7 @@ import {
 export default function Hero() {
   const [showNav, setShowNav] = useState(false);
   const [activeWordIndex, setActiveWordIndex] = useState(0);
-  const [activeEventIndex, setActiveEventIndex] = useState(0); // <-- Tracks the selected Event
+  const [activeEventIndex, setActiveEventIndex] = useState(0); 
   const contentRef = useRef(null);
 
   // Scroll listener to show navbar
@@ -68,16 +69,56 @@ export default function Hero() {
     "Community Activities"
   ];
 
-  // Placeholder images for the gallery (You can replace these URLs with your actual images later!)
-  const eventImages = [
-    "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1000&auto=format&fit=crop", // Hackathons
-    "https://images.unsplash.com/photo-1544144433-d50aff500b91?q=80&w=1000&auto=format&fit=crop", // Technical Sessions
-    "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1000&auto=format&fit=crop", // Workshops
-    "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1000&auto=format&fit=crop", // Coding Comp
-    "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1000&auto=format&fit=crop", // Guest Sessions
-    "https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=1000&auto=format&fit=crop", // Student Events
-    "https://images.unsplash.com/photo-1556761175-5973dc0f32b7?q=80&w=1000&auto=format&fit=crop", // Industry
-    "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?q=80&w=1000&auto=format&fit=crop"  // Community
+  // Nested image arrays for each event type (The Dome uses these to build the sphere)
+  const eventImageSets = [
+    // 0: Hackathons
+    [
+      { src: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=700&auto=format&fit=crop", alt: "Hackathon 1" },
+      { src: "https://images.unsplash.com/photo-1528310901248-2c28fdc115e4?q=80&w=700&auto=format&fit=crop", alt: "Hackathon 2" },
+      { src: "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=700&auto=format&fit=crop", alt: "Hackathon 3" }
+    ],
+    // 1: Technical Sessions
+    [
+      { src: "https://images.unsplash.com/photo-1544144433-d50aff500b91?q=80&w=700&auto=format&fit=crop", alt: "Tech Session 1" },
+      { src: "https://images.unsplash.com/photo-1591115765373-5207764f72e7?q=80&w=700&auto=format&fit=crop", alt: "Tech Session 2" },
+      { src: "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=700&auto=format&fit=crop", alt: "Tech Session 3" }
+    ],
+    // 2: Workshops
+    [
+      { src: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=700&auto=format&fit=crop", alt: "Workshop 1" },
+      { src: "https://images.unsplash.com/photo-1531496730074-83b638c0a7ac?q=80&w=700&auto=format&fit=crop", alt: "Workshop 2" },
+      { src: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=700&auto=format&fit=crop", alt: "Workshop 3" }
+    ],
+    // 3: Coding Competitions
+    [
+      { src: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=700&auto=format&fit=crop", alt: "Coding 1" },
+      { src: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=700&auto=format&fit=crop", alt: "Coding 2" },
+      { src: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=700&auto=format&fit=crop", alt: "Coding 3" }
+    ],
+    // 4: Guest Sessions
+    [
+      { src: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=700&auto=format&fit=crop", alt: "Guest 1" },
+      { src: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=700&auto=format&fit=crop", alt: "Guest 2" },
+      { src: "https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?q=80&w=700&auto=format&fit=crop", alt: "Guest 3" }
+    ],
+    // 5: Student Events
+    [
+      { src: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=700&auto=format&fit=crop", alt: "Event 1" },
+      { src: "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?q=80&w=700&auto=format&fit=crop", alt: "Event 2" },
+      { src: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=700&auto=format&fit=crop", alt: "Event 3" }
+    ],
+    // 6: Industry Interaction
+    [
+      { src: "https://images.unsplash.com/photo-1556761175-5973dc0f32b7?q=80&w=700&auto=format&fit=crop", alt: "Industry 1" },
+      { src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=700&auto=format&fit=crop", alt: "Industry 2" },
+      { src: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=700&auto=format&fit=crop", alt: "Industry 3" }
+    ],
+    // 7: Community Activities
+    [
+      { src: "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?q=80&w=700&auto=format&fit=crop", alt: "Community 1" },
+      { src: "https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=700&auto=format&fit=crop", alt: "Community 2" },
+      { src: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=700&auto=format&fit=crop", alt: "Community 3" }
+    ]
   ];
 
   return (
@@ -179,17 +220,17 @@ export default function Hero() {
             </p>
         </div>
 
-        {/* 4. OUR EVENTS SECTION (NEW!) */}
+        {/* 4. OUR EVENTS SECTION (DomeGallery & OptionWheel) */}
         <div id="events" className="relative z-10 w-full min-h-screen flex flex-col items-center justify-center pointer-events-auto px-4 md:px-12 mt-[35vh]">
           
-          <h3 className="text-sm md:text-lg text-[#B497CF] font-mono mb-16 uppercase tracking-widest text-center">
+          <h3 className="text-sm md:text-lg text-[#B497CF] font-mono mb-8 uppercase tracking-widest text-center">
             Explore {'>'} Our Events
           </h3>
 
-          <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div className="w-full max-w-[1400px] grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             
             {/* Left Side: The 3D Option Wheel */}
-            <div className="h-[450px] w-full flex items-center justify-center overflow-hidden">
+            <div className="h-[500px] w-full flex items-center justify-center overflow-hidden">
               <OptionWheel
                 items={eventItems}
                 defaultSelected={0}
@@ -205,36 +246,40 @@ export default function Hero() {
               />
             </div>
 
-            {/* Right Side: Animated Image Gallery */}
-            <div className="relative h-[450px] w-full rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black/40 backdrop-blur-sm">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={activeEventIndex}
-                  src={eventImages[activeEventIndex]}
-                  alt={eventItems[activeEventIndex]}
-                  initial={{ opacity: 0, scale: 1.1 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.6, ease: "easeInOut" }}
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-              </AnimatePresence>
-
-              {/* Gradient overlay to make the text pop */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-8">
-                <AnimatePresence mode="wait">
-                  <motion.h4
-                    key={`title-${activeEventIndex}`}
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -20, opacity: 0 }}
-                    transition={{ duration: 0.4 }}
-                    className="text-4xl font-black text-white tracking-tight uppercase"
-                  >
-                    {eventItems[activeEventIndex]}
-                  </motion.h4>
-                </AnimatePresence>
-              </div>
+            {/* Right Side: The Interactive Dome Gallery! */}
+            {/* We force a re-render of the dome when the category changes by using a key */}
+            <div className="relative h-[550px] w-full rounded-2xl overflow-hidden border border-white/5 bg-black/40 backdrop-blur-md">
+                
+                {/* The glowing title floating over the Dome */}
+                <div className="absolute top-8 left-8 z-50 pointer-events-none">
+                  <AnimatePresence mode="wait">
+                    <motion.h4
+                      key={`title-${activeEventIndex}`}
+                      initial={{ y: 20, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: -20, opacity: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="text-3xl font-black text-white tracking-tight uppercase drop-shadow-lg"
+                    >
+                      {eventItems[activeEventIndex]}
+                    </motion.h4>
+                  </AnimatePresence>
+                </div>
+                
+                {/* The 3D Dome */}
+                <div className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing">
+                  <DomeGallery 
+                    key={activeEventIndex} // Forces the dome to rebuild with new images instantly
+                    images={eventImageSets[activeEventIndex]}
+                    fit={0.8}
+                    minRadius={600}
+                    maxVerticalRotationDeg={0}
+                    segments={34}
+                    dragDampening={2}
+                    grayscale={true}
+                    overlayBlurColor="#000000" // Matches the black background perfectly
+                  />
+                </div>
             </div>
 
           </div>
