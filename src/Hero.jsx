@@ -10,6 +10,7 @@ import OptionWheel from "@/components/ui/OptionWheel";
 import DomeGallery from "@/components/ui/DomeGallery"; 
 import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card"; 
 import AccordionGallery from "@/components/ui/AccordionGallery"; 
+import { motion } from "framer-motion"; 
 import { 
   IconHome, 
   IconCalendarEvent, 
@@ -21,14 +22,12 @@ export default function Hero() {
   const [showNav, setShowNav] = useState(false);
   const [activeEventIndex, setActiveEventIndex] = useState(0); 
   
-  // Ref specifically for the About Us section to trigger the Nav Bar
   const aboutUsRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
       if (aboutUsRef.current) {
         const rect = aboutUsRef.current.getBoundingClientRect();
-        // Nav bar appears exactly when the "About Us" section comes into view (after the Macbook)
         setShowNav(rect.top <= window.innerHeight * 0.8);
       }
     };
@@ -45,15 +44,56 @@ export default function Hero() {
   ];
 
   const eventItems = ["Hackathons", "Technical Sessions", "Workshops", "Coding Competitions", "Guest Sessions", "Student Events", "Industry Interaction", "Community Activities"];
+  
   const eventImageSets = [
-    [{ src: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=700", alt: "Hackathon" }],
-    [{ src: "https://images.unsplash.com/photo-1544144433-d50aff500b91?q=80&w=700", alt: "Tech Session" }],
-    [{ src: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=700", alt: "Workshop" }],
-    [{ src: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=700", alt: "Coding" }],
-    [{ src: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=700", alt: "Guest" }],
-    [{ src: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=700", alt: "Event" }],
-    [{ src: "https://images.unsplash.com/photo-1556761175-5973dc0f32b7?q=80&w=700", alt: "Industry" }],
-    [{ src: "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?q=80&w=700", alt: "Community" }]
+    [
+      { src: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=700", alt: "Hackathon 1" },
+      { src: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=700", alt: "Hackathon 2" },
+      { src: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=700", alt: "Hackathon 3" },
+      { src: "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=700", alt: "Hackathon 4" }
+    ],
+    [
+      { src: "https://images.unsplash.com/photo-1544144433-d50aff500b91?q=80&w=700", alt: "Tech Session 1" },
+      { src: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=700", alt: "Tech Session 2" },
+      { src: "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=700", alt: "Tech Session 3" },
+      { src: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=700", alt: "Tech Session 4" }
+    ],
+    [
+      { src: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=700", alt: "Workshop 1" },
+      { src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=700", alt: "Workshop 2" },
+      { src: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=700", alt: "Workshop 3" },
+      { src: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=700", alt: "Workshop 4" }
+    ],
+    [
+      { src: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=700", alt: "Coding 1" },
+      { src: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=700", alt: "Coding 2" },
+      { src: "https://images.unsplash.com/photo-1587620962725-abab7fe55159?q=80&w=700", alt: "Coding 3" },
+      { src: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?q=80&w=700", alt: "Coding 4" }
+    ],
+    [
+      { src: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=700", alt: "Guest 1" },
+      { src: "https://images.unsplash.com/photo-1475721025505-c08974ee03fb?q=80&w=700", alt: "Guest 2" },
+      { src: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?q=80&w=700", alt: "Guest 3" },
+      { src: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=700", alt: "Guest 4" }
+    ],
+    [
+      { src: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=700", alt: "Event 1" },
+      { src: "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?q=80&w=700", alt: "Event 2" },
+      { src: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=700", alt: "Event 3" },
+      { src: "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?q=80&w=700", alt: "Event 4" }
+    ],
+    [
+      { src: "https://images.unsplash.com/photo-1556761175-5973dc0f32b7?q=80&w=700", alt: "Industry 1" },
+      { src: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=700", alt: "Industry 2" },
+      { src: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=700", alt: "Industry 3" },
+      { src: "https://images.unsplash.com/photo-1552581234-26160f608093?q=80&w=700", alt: "Industry 4" }
+    ],
+    [
+      { src: "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?q=80&w=700", alt: "Community 1" },
+      { src: "https://images.unsplash.com/photo-1529390079861-591de354faf5?q=80&w=700", alt: "Community 2" },
+      { src: "https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?q=80&w=700", alt: "Community 3" },
+      { src: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=700", alt: "Community 4" }
+    ]
   ];
 
   const teamDepartments = [
@@ -61,7 +101,7 @@ export default function Hero() {
       id: "web", title: "WEB TEAM", description: "The architects behind our digital presence.", accent: "#FF9FFC",
       items: [
         { image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=900", label: "Harsh Baviskar - Head" }, 
-        { image: "/team/Soham_Kangle_Web_Head.png", label: "Soham Kangle - Co-head", style: { objectFit: "cover", objectPosition: "center 50%" }  },
+        { image: "/team/Soham_Kangle_Web_Head.png", style: { objectFit: "cover", objectPosition: "center 50%" }  },
         { image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=900", label: "Hussain Patanwala - Co-head" }, 
         { image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=900", label: "View Members", members: ["Bhagyashree Badgujar", "Vedant Ghevade", "Akshay Jain", "Pranjal Gupta", "Pranav Joshi", "Shravan Chavan", "Madhura Kulkarni", "Rishi Agrawal", "Anurag Patil", "Sanskar Dingare", "Tilak Nagikar"] }
       ]
@@ -156,7 +196,6 @@ export default function Hero() {
           </MacbookScroll>
         </div>
 
-        {/* The About Us Ref is attached here so the Nav Bar drops down perfectly when this section is reached */}
         <div id="home" ref={aboutUsRef} className="relative z-10 w-full min-h-screen flex flex-col items-center justify-center pointer-events-auto px-4 md:px-12 mt-[15vh]">
             <h3 className="text-sm md:text-lg text-[#FF9FFC] font-mono mb-6 uppercase tracking-widest text-center">Home {'>'} About Us</h3>
             
@@ -169,7 +208,6 @@ export default function Hero() {
               revealLayerClassName="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter" 
             />
 
-            {/* Re-added the About Us Paragraphs exactly as requested */}
             <div className="max-w-4xl mt-12 text-center text-neutral-300 space-y-6 text-lg md:text-xl font-light leading-relaxed">
               <p>
                 <strong className="text-white font-semibold">Information Technology Students Association (ITSA)</strong> is a student-driven association of the Information Technology Department at PVG’s College of Engineering and Technology, Pune.
@@ -183,10 +221,15 @@ export default function Hero() {
             </div>
         </div>
 
+        {/* EVENTS SECTION - REDESIGNED FOR BETTER DISTRIBUTION & SCROLL SYNC */}
         <div id="events" className="relative z-10 w-full min-h-screen flex flex-col items-center justify-center pointer-events-auto px-4 md:px-12 mt-[35vh]">
           <h3 className="text-sm md:text-lg text-[#B497CF] font-mono mb-8 uppercase tracking-widest text-center">Explore {'>'} Our Events</h3>
-          <div className="w-full max-w-[1400px] grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div className="h-[500px] w-full flex items-center justify-center overflow-hidden">
+          
+          {/* Changed grid layout from 50/50 to a 5/7 ratio to give the gallery more breathing room */}
+          <div className="w-full max-w-[1400px] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            
+            {/* Left Side: Option Wheel (Col Span 5) */}
+            <div className="h-[500px] lg:h-[650px] lg:col-span-5 w-full flex items-center justify-center overflow-hidden">
               <OptionWheel 
                 items={eventItems} 
                 defaultSelected={activeEventIndex} 
@@ -196,10 +239,23 @@ export default function Hero() {
                 side="left" 
               />
             </div>
-            {/* Added key prop to force the gallery to re-render in sync with the wheel */}
-            <div className="h-[500px] w-full flex items-center justify-center overflow-hidden rounded-xl">
-              <DomeGallery key={activeEventIndex} images={eventImageSets[activeEventIndex] || eventImageSets[0]} />
+            
+            {/* Right Side: Sliding Gallery Column (Col Span 7) */}
+            <div className="h-[500px] lg:h-[650px] lg:col-span-7 w-full overflow-hidden rounded-xl relative">
+              <motion.div 
+                className="w-full h-full flex flex-col"
+                // This physically slides the entire column of galleries up and down to match the text wheel scroll!
+                animate={{ y: `-${activeEventIndex * 100}%` }}
+                transition={{ type: "spring", stiffness: 200, damping: 25 }}
+              >
+                {eventImageSets.map((images, index) => (
+                  <div key={index} className="w-full h-full flex-shrink-0 flex items-center justify-center relative">
+                    <DomeGallery images={images} />
+                  </div>
+                ))}
+              </motion.div>
             </div>
+
           </div>
         </div>
 
