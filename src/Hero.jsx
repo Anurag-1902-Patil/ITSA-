@@ -114,7 +114,7 @@ export default function Hero() {
         { image: "/team/Sanika Deokar event head.jpg", label: "Sanika Deokar - Head" },
         { image: "/team/sakshi_rajmane_event_head.png", label: "Sakshi Rajmane - Head" },
         { image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=900", label: "Vaibhav Bagul - Co-head" }, 
-        { image: "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?q=80&w=900", label: "View Members", members: ["Shruti Rupnar", "Prajakta Mahadik", "Atharava Gore", "Gayatri Lonsane", "Disha Shelke", "Shravan Ganjare", "Viraj Malshikare", "Deep Lokhande", "Dyaneshwar Khodake", "Mansi Phalke", "Hridaya Khare", "Sarvesh Gholap", "Bhumika Kalambe", "Shreya Bhurse", "Tejaswini Mantode", "Rutuja Chambare"] }
+        { image: "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?q=80&w=900", label: "View Members", columns: 2,  members: ["Shruti Rupnar", "Prajakta Mahadik", "Atharava Gore", "Gayatri Lonsane", "Disha Shelke", "Shravan Ganjare", "Viraj Malshikare", "Deep Lokhande", "Dyaneshwar Khodake", "Mansi Phalke", "Hridaya Khare", "Sarvesh Gholap", "Bhumika Kalambe", "Shreya Bhurse", "Tejaswini Mantode", "Rutuja Chambare"], style: {frontsize: "1rem"} }
       ]
     },
     {
