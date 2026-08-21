@@ -92,22 +92,16 @@ export default function Hero() {
 
   const teamDepartments = [
     {
-      id: "web", 
-      title: "WEB TEAM", 
-      description: "The architects behind our digital presence.", 
-      accent: "#FF9FFC",
+      id: "web", title: "WEB TEAM", description: "The architects behind our digital presence.", accent: "#FF9FFC",
       items: [
-        { image: "/team/Harsh Baviskar_WebTeam.jpg", label: "Harsh Baviskar - Head", style: { objectFit: "cover", objectPosition: "center 25%", transform: "scale(1)"} }, 
-        { image: "/team/Soham_Kangle_Web_Head.png", label: "Soham Kangle - Head", style: { objectFit: "cover", objectPosition: "center 50%" } },
-        { image: "/team/Screenshot 2026-08-21 232737.png", label: "Hussain Patanwala - Co-head", style: { objectFit: "cover", objectPosition: "center -10%", transform: "scale(0.9)" } }, 
-        { image: "/team/backgroundforteam.jpeg", label: "View Members", members: ["Bhagyashree Badgujar", "Vedant Ghevade", "Akshay Jain", "Pranjal Gupta", "Pranav Joshi", "Shravan Chavan", "Madhura Kulkarni", "Rishi Agrawal", "Anurag Patil", "Sanskar Dingare", "Tilak Nagikar"] }
+        { image: "/team/Harsh Baviskar_WebTeam.jpg", label: "Harsh Baviskar - Head", style: { objectFit: "cover", objectPosition: "center 20%", transform: "scale(0.9)"} }, 
+        { image: "/team/Soham_Kangle_Web_Head.png", label: "Soham Kangle - Head", style: { objectFit: "cover", objectPosition: "center 50%", transform: "scale(0.9)" }  },
+        { image: "/team/Screenshot 2026-08-21 232737.png", label: "Hussain Patanwala - Co-head", style: { objectFit: "cover", objectPosition: "center center", transform: "scale(0.85)" } }, 
+        { image: "/team/backgroundforteam.jpeg", label: "View Members", members: ["Bhagyashree Badgujar", "Vedant Ghevade", "Akshay Jain", "Pranjal Gupta", "Pranav Joshi", "Shravan Chavan", "Madhura Kulkarni", "Rishi Agrawal", "Anurag Patil", "Sanskar Dingare", "Tilak Nagikar"], style: { fontSize: "0.85rem"}}
       ]
     },
     {
-      id: "tech", 
-      title: "TECH TEAM", 
-      description: "The core engine driving technical innovation and problem-solving.", 
-      accent: "#B497CF",
+      id: "tech", title: "TECH TEAM", description: "The core engine driving technical innovation and problem-solving.", accent: "#B497CF",
       items: [
         { image: "/team/AradhanaHingane_TechHead.png", label: "Aradhana Hingane - Head", style: { objectFit: "cover", objectPosition: "center 10%" } },
         { image: "/team/Bhakti Vankhade Tech_Core.png", label: "Bhakti Vankhade - Co-head", style: { objectFit: "cover", objectPosition: "center 10%" } },
@@ -115,44 +109,32 @@ export default function Hero() {
       ]
     },
     {
-      id: "event", 
-      title: "EVENT MANAGEMENT", 
-      description: "Executing flawless events and creating unforgettable experiences.", 
-      accent: "#5227FF",
+      id: "event", title: "EVENT MANAGEMENT", description: "Executing flawless events and creating unforgettable experiences.", accent: "#5227FF",
       items: [
-        { image: "/team/Sanika Deokar event head.jpg", label: "Sanika Deokar - Head", style: {objectFit: "cover", objectPosition: "center 65%", transform: "scale(1.2)"} },
+        { image: "/team/Sanika Deokar event head.jpg", label: "Sanika Deokar - Head", style: {objectFit: "cover", objectPosition: "center 50%", transform: "scale(1)"} },
         { image: "/team/sakshi_rajmane_event_head.png", label: "Sakshi Rajmane - Head" },
         { image: "/team/Vaibhav Bagul.jpg", label: "Vaibhav Bagul - Co-head" }, 
-        { image: "/team/backgroundforteam.jpeg", label: "View Members", columns: 2, members: ["Shruti Rupnar", "Prajakta Mahadik", "Atharava Gore", "Gayatri Lonsane", "Disha Shelke", "Shravan Ganjare", "Viraj Malshikare", "Deep Lokhande", "Dyaneshwar Khodake", "Mansi Phalke", "Hridaya Khare", "Sarvesh Gholap", "Bhumika Kalambe", "Shreya Bhurse", "Tejaswini Mantode", "Rutuja Chambare"], style: {fontSize: "1rem"} }
+        { image: "/team/backgroundforteam.jpeg", label: "View Members", columns: 2,  members: ["Shruti Rupnar", "Prajakta Mahadik", "Atharava Gore", "Gayatri Lonsane", "Disha Shelke", "Shravan Ganjare", "Viraj Malshikare", "Deep Lokhande", "Dyaneshwar Khodake", "Mansi Phalke", "Hridaya Khare", "Sarvesh Gholap", "Bhumika Kalambe", "Shreya Bhurse", "Tejaswini Mantode", "Rutuja Chambare"], style: {fontSize: "0.9rem"} }
       ]
     },
     {
-      id: "social", 
-      title: "SOCIAL MEDIA TEAM", 
-      description: "Building our community and spreading the word.", 
-      accent: "#FF9FFC",
+      id: "social", title: "SOCIAL MEDIA TEAM", description: "Building our community and spreading the word.", accent: "#FF9FFC",
       items: [
-        { image: "/team/Prem_Jagtap_Media_Head.HEIC", label: "Prem Jagtap - Head", style: {objectPosition: "70% 40%", transform: "scale(1.2)"} }, 
-        { image: "/team/Sujal-Nanaware.jpg", label: "Sujal Nanaware - Co-head", style: {objectPosition: "center 70%"} }, 
+        { image: "/team/Prem_Jagtap_Media_Head.HEIC", label: "Prem Jagtap - Head", style: {objectPosition: "center center", transform: "scale(1)"} }, 
+        { image: "/team/Sujal-Nanaware.jpg", label: "Sujal Nanaware - Co-head", style: {objectPosition: "center center"} }, 
         { image: "/team/backgroundforteam.jpeg", label: "View Members", members: ["Prithviraj Nikam", "Riddhi Limje", "Avadhoot Jagtap", "Naureen Mulla", "Sandhya Godhade", "Samradnyee Gaikwad", "Dyanashri Donde", "Virendra Kakade"] }
       ]
     },
     {
-      id: "pr", 
-      title: "OPERATIONS & PR", 
-      description: "Managing logistics and building industry relationships.", 
-      accent: "#B497CF",
+      id: "pr", title: "OPERATIONS & PR", description: "Managing logistics and building industry relationships.", accent: "#B497CF",
       items: [
         { image: "/team/Aryan Dhamdhere Ops and PR Head.png", label: "Aryan Dhamdhere - Head", style: { objectFit: "cover", objectPosition: "center 10%" } },
-        { image: "/team/Tejas Shinde Ops & PR Core Member.jpg", label: "Tejas Shinde - Co-head", style: { objectFit: "cover", objectPosition: "center 33%", transform: "scale(2)" } },
+        { image: "/team/Tejas Shinde Ops & PR Core Member.jpg", label: "Tejas Shinde - Co-head",  style: { objectFit: "cover", objectPosition: "center center", transform: "scale(1.1)" } },
         { image: "/team/backgroundforteam.jpeg", label: "View Members", members: ["Nachiket Bedekar", "Siddhi Jain", "Om Muli", "Monisha Gowda", "Ayusha Kale", "Sham Patole", "Shardul Hawaldar", "Sanika Mohite", "Sayali Talekar", "Rutuja Burkule", "Darshika Atram"] }
       ]
     },
     {
-      id: "design", 
-      title: "DESIGN & PRODUCTION", 
-      description: "Crafting the visual identity and aesthetic of ITSA.", 
-      accent: "#5227FF",
+      id: "design", title: "DESIGN & PRODUCTION", description: "Crafting the visual identity and aesthetic of ITSA.", accent: "#5227FF",
       items: [
         { image: "/team/rutraksh.png", label: "Rudraksha Shete - Head" }, 
         { image: "/team/Aditya_Kulkarni_DesignCore.jpg", label: "Aditya Kulkarni - Co-head", style: {objectFit: "cover", objectPosition: "center 10%", transform: "scale(1.1)"} }, 
@@ -161,12 +143,9 @@ export default function Hero() {
       ]
     },
     {
-      id: "finance", 
-      title: "FINANCE TEAM", 
-      description: "Sustaining the organization with smart budgeting and sponsorship.", 
-      accent: "#FF9FFC",
+      id: "finance", title: "FINANCE TEAM", description: "Sustaining the organization with smart budgeting and sponsorship.", accent: "#FF9FFC",
       items: [
-        { image: "/team/Harsh_Navare_Finance_Head.jpg", label: "Harsh Navare - Head", style: { objectFit: "cover", objectPosition: "center 10%" } },
+        { image: "/team/Harsh_Navare_Finance_Head.jpg", label: "Harsh Navare - Head" , style: { objectFit: "cover", objectPosition: "center 10%" }},
         { image: "/team/Raj Borade - Finance Head.jpeg", label: "Raj Borade - Head" }, 
         { image: "/team/backgroundforteam.jpeg", label: "View Members", members: ["Vedant Ghevade", "Sushrut Paygude", "Devansh Agrawal", "Avanti Kannawar", "Ayush"] }
       ]

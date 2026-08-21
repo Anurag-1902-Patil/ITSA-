@@ -128,31 +128,29 @@ const AccordionGallery = ({
               </span>
               <span className="ag-panel__overlay" aria-hidden="true" />
               
-              {/* CUSTOM ADDITION: If the card has members, render them in the center when active! */}
+{/* CUSTOM ADDITION: If the card has members, render them dynamically! */}
               {item.members && (
-  <div 
-    className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/60 backdrop-blur-md transition-opacity duration-700 pointer-events-none px-4"
-    style={{ opacity: isActive ? 1 : 0 }}
-  >
-    <h4 className="text-[#FF9FFC] font-mono text-xs md:text-sm mb-4 uppercase tracking-widest border-b border-white/20 pb-2">
-      Team Members
-    </h4>
-    
-    <div 
-      className={`grid w-full max-w-lg text-center ${
-        item.columns === 2 
-          ? "grid-cols-2 gap-x-6 gap-y-1.5 text-xs sm:text-sm" 
-          : "grid-cols-1 gap-3 md:gap-4 text-base sm:text-lg md:text-xl"
-      }`}
-    >
-      {item.members.map((member, idx) => (
-        <span key={idx} className="text-white/90 font-medium tracking-wide">
-          {member}
-        </span>
-      ))}
-    </div>
-  </div>
-)}
+                <div 
+                  className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/70 backdrop-blur-md transition-opacity duration-700 pointer-events-none p-4"
+                  style={{ opacity: isActive ? 1 : 0 }}
+                >
+                  <h4 
+                    className="font-mono text-xs md:text-sm mb-4 md:mb-6 uppercase tracking-widest border-b border-white/20 pb-2"
+                    style={{ color: accentColor }}
+                  >
+                    Team Members
+                  </h4>
+                  
+                  {/* Smart Grid: Auto-switches to 2 columns and scales text based on member count */}
+                  <div className={`grid w-full max-w-xl gap-x-4 md:gap-x-12 gap-y-2 md:gap-y-3 text-center place-items-center ${item.members.length > 6 || item.columns === 2 ? 'grid-cols-2 text-sm md:text-base' : 'grid-cols-1 text-lg md:text-2xl'}`}>
+                    {item.members.map((member, idx) => (
+                      <span key={idx} className="text-white/90 font-medium tracking-wide whitespace-nowrap">
+                        {member}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </span>
             
             {showLabels && (
