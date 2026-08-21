@@ -95,7 +95,7 @@ export default function Hero() {
       id: "web", title: "WEB TEAM", description: "The architects behind our digital presence.", accent: "#FF9FFC",
       items: [
         { image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=900", label: "Harsh Baviskar - Head" }, 
-        { image: "/team/Soham_Kangle_Web_Head.png", style: { objectFit: "cover", objectPosition: "center 50%" }  },
+        { image: "/team/Soham_Kangle_Web_Head.png", label: "Soham Kangle - Co-head", style: { objectFit: "cover", objectPosition: "center 50%" }  },
         { image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=900", label: "Hussain Patanwala - Co-head" }, 
         { image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=900", label: "View Members", members: ["Bhagyashree Badgujar", "Vedant Ghevade", "Akshay Jain", "Pranjal Gupta", "Pranav Joshi", "Shravan Chavan", "Madhura Kulkarni", "Rishi Agrawal", "Anurag Patil", "Sanskar Dingare", "Tilak Nagikar"] }
       ]
