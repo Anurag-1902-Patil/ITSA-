@@ -129,7 +129,7 @@ export default function Hero() {
       id: "pr", title: "OPERATIONS & PR", description: "Managing logistics and building industry relationships.", accent: "#B497CF",
       items: [
         { image: "/team/Aryan Dhamdhere Ops and PR Head.png", label: "Aryan Dhamdhere - Head", style: { objectFit: "cover", objectPosition: "center 10%" } },
-        { image: "/team/Tejas Shinde Ops & PR Core Member.jpg", label: "Tejas Shinde - Co-head" },
+        { image: "/team/Tejas Shinde Ops & PR Core Member.jpg", label: "Tejas Shinde - Co-head",  style: { objectFit: "cover", objectPosition: "center 33%", transform: "scale(2)" } },
         { image: "https://images.unsplash.com/photo-1556761175-5973dc0f32b7?q=80&w=900", label: "View Members", members: ["Nachiket Bedekar", "Siddhi Jain", "Om Muli", "Monisha Gowda", "Ayusha Kale", "Sham Patole", "Shardul Hawaldar", "Sanika Mohite", "Sayali Talekar", "Rutuja Burkule", "Darshika Atram"] }
       ]
     },
@@ -155,10 +155,6 @@ export default function Hero() {
   return (
     <div className="relative w-full bg-black flex flex-col overflow-x-hidden scroll-smooth">
       
-      {/* 
-        FIXED FULL-SCREEN FLUID BACKGROUND 
-        This is now attached to the viewport so it sits continuously behind everything.
-      */}
       <div className="fixed inset-0 z-0 w-full h-screen pointer-events-none">
         <LiquidEther colors={['#5227FF', '#FF9FFC', '#B497CF']} mouseForce={20} cursorSize={100} isViscous={false} viscous={30} iterationsViscous={32} iterationsPoisson={32} resolution={0.5} isBounce={false} autoDemo={true} autoSpeed={0.5} autoIntensity={2.2} takeoverDuration={0.25} autoResumeDelay={3000} autoRampDuration={0.6} />
       </div>
@@ -195,7 +191,8 @@ export default function Hero() {
       </div>
 
       <div className="relative z-10 w-full flex flex-col items-center justify-start pb-32 pt-10">
-        <div className="relative z-10 w-full min-h-screen flex items-center justify-center">
+        
+        <div className="relative z-10 w-full flex items-center justify-center mb-10">
           <MacbookScroll title={<span className="hidden"></span>} showGradient={false}>
             <div className="h-full w-full bg-black flex items-center justify-center p-4">
               <Terminal 
@@ -213,7 +210,8 @@ export default function Hero() {
           </MacbookScroll>
         </div>
 
-        <div id="events" className="relative z-10 w-full min-h-screen flex flex-col items-center justify-center pointer-events-auto px-4 md:px-12 mt-[35vh]">
+        {/* FIXED: Massive top margin to let the Macbook safely scroll out of view before this appears */}
+        <div id="events" className="relative z-10 w-full min-h-screen flex flex-col items-center justify-center pointer-events-auto px-4 md:px-12 mt-[50vh]">
           <h3 className="text-sm md:text-lg text-[#B497CF] font-mono mb-8 uppercase tracking-widest text-center">Explore {'>'} Our Events</h3>
           
           <div className="w-full max-w-[1400px] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -288,4 +286,4 @@ export default function Hero() {
       </div>
     </div>
   );
-}
+} 
